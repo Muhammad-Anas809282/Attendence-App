@@ -1,0 +1,282 @@
+/* General Styles */
+body {
+    transition: background-color 0.3s, color 0.3s;
+    background-color: #212529;
+    color: #f8f9fa;
+}
+
+#wrapper {
+    display: flex;
+    transition: all 0.3s;
+}
+
+#sidebar-wrapper {
+    position: fixed; /* Make it sticky */
+    top: 0;
+    left: 0;
+    height: 100vh; /* Make it take full viewport height */
+    width: 250px;
+    transition: all 0.3s ease; /* Transition left property too */
+    background-color: #343a40; /* Dark sidebar */
+    border-right: 1px solid #495057; /* Dark border */
+    z-index: 1000; /* Ensure it's above other content */
+}
+
+#sidebar-wrapper .sidebar-heading {
+    padding: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #f8f9fa; /* Light text for heading */
+}
+
+#sidebar-wrapper .list-group-item {
+    border: none;
+    padding: 1rem 1.5rem;
+    background-color: #343a40; /* Dark sidebar item background */
+    color: rgba(255, 255, 255, 0.7); /* Lighter text for items */
+}
+
+#sidebar-wrapper .list-group-item.active {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+#sidebar-wrapper .list-group-item-action:hover {
+    background-color: #495057; /* Slightly lighter dark for hover */
+    color: #fff;
+}
+
+#page-content-wrapper {
+    width: calc(100% - 250px);
+    margin-left: 250px; /* Offset for the fixed sidebar */
+    transition: all 0.3s ease; /* Transition for margin-left and width */
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    left: -250px; /* Hide sidebar by moving it off-screen */
+}
+
+#wrapper.toggled #page-content-wrapper {
+    width: 100%;
+    margin-left: 0; /* Reset margin when sidebar is hidden */
+}
+
+/* Default Dark Theme styles */
+.navbar {
+    background-color: #343a40 !important; /* Dark navbar */
+    border-bottom: 1px solid #495057; /* Dark border */
+}
+
+.navbar-light .navbar-brand,
+.navbar-light .navbar-nav .nav-link {
+    color: #f8f9fa; /* Light text for navbar */
+}
+
+.form-control, .form-select {
+    background-color: #495057;
+    color: #f8f9fa;
+    border-color: #6c757d;
+}
+
+.card {
+    background-color: #343a40;
+    border-color: #495057;
+}
+
+.modal-content {
+    background-color: #343a40;
+    color: #f8f9fa;
+}
+
+.modal-header {
+    border-bottom-color: #495057;
+}
+
+.modal-footer {
+    border-top-color: #495057;
+}
+
+.table {
+    color: #f8f9fa;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.table-striped tbody tr:nth-of-type(even) {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.table thead th {
+    border-bottom-color: #495057;
+}
+
+.table th,
+.table td {
+    border-color: #495057;
+}
+
+/* Button and Card Styles */
+.btn {
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    /* Color changes for various button types on hover */
+    &.btn-primary { background-color: #0b5ed7; border-color: #0a58ca; }
+    &.btn-success { background-color: #198754; border-color: #198754; }
+    &.btn-danger { background-color: #dc3545; border-color: #dc3545; }
+    &.btn-warning { background-color: #ffc107; border-color: #ffc107; }
+    &.btn-info { background-color: #0dcaf0; border-color: #0dcaf0; }
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card {
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.card .row.g-0 {
+    display: flex; /* Ensure columns take full height */
+}
+
+.card .col-md-3 img {
+    height: 100%; /* Make image fill the height of the column */
+    object-fit: cover; /* Cover the area without distortion */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+}
+
+/* Sidebar Link Hover/Active */
+#sidebar-wrapper .list-group-item-action:hover {
+    background-color: #5a6268; /* More distinct hover */
+    color: #f8f9fa;
+}
+
+#sidebar-wrapper .list-group-item.active {
+    background-color: #0d6efd;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); /* Subtle active animation */
+}
+
+/* General Link Hover */
+a {
+    transition: text-shadow 0.2s ease-in-out;
+    text-decoration: none; /* Remove underline */
+}
+
+a:hover {
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.7); /* Subtle glow on hover */
+}
+
+/* Leave Request Styles */
+.leave-row-pending {
+    background-color: rgba(255, 193, 7, 0.1); /* Yellowish for pending */
+}
+
+.leave-row-approved {
+    background-color: rgba(40, 167, 69, 0.1); /* Greenish for approved */
+}
+
+.leave-row-rejected {
+    background-color: rgba(220, 53, 69, 0.1); /* Reddish for rejected */
+}
+
+.reason-cell {
+    max-width: 200px; /* Adjust as needed */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.expanded-details-row > td {
+    padding: 0 !important; /* Remove padding from cell containing the expanded content */
+    border-top: none; /* Remove top border for a seamless look */
+}
+
+.expanded-details-row .card {
+    background-color: #f8f9fa; /* Light background */
+    color: #343a40; /* Dark text for readability */
+    border-radius: 0;
+    margin-bottom: 0;
+    border: none;
+    border-top: 1px solid #dee2e6; /* Light separator */
+    border-bottom: 1px solid #dee2e6; /* Light separator */
+}
+
+.toggle-details-btn {
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.3s ease;
+}
+
+.main-request-row:hover .toggle-details-btn {
+    opacity: 1; /* Show on hover */
+}
+
+.toggle-details-btn i {
+    transition: transform 0.3s ease;
+}
+
+.toggle-details-btn.expanded i {
+    transform: rotate(180deg);
+}
+
+
+/* Login Page */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #212529; /* Dark background for login page */
+}
+
+.login-box {
+    width: 400px;
+    padding: 2rem;
+    background: #343a40; /* Darker box for login */
+    color: #f8f9fa; /* Light text */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.login-header h2 {
+    font-weight: 700;
+}
+
+/* Animations */
+.alert {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
